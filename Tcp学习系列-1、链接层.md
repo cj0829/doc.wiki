@@ -6,10 +6,7 @@
 
 ### 【协议层】http重定向协议实现负载均衡
 
-
 原理：根据用户的http请求计算出一个真实的web服务器地址，并将该web服务器地址写入http重定向响应中返回给浏览器，由浏览器重新进行访问。
-
- 
 
 如图：
 
@@ -32,18 +29,8 @@
 
  原理：在DNS服务器上配置多个域名对应IP的记录。例如一个域名www.baidu.com对应一组web服务器IP地址，域名解析时经过DNS服务器的算法将一个域名请求分配到合适的真实服务器上。
 
- 
 
 如图：
-
- 
-
- 
-
-![https://img-blog.csdn.net/20170102203015125?watermark/2/text/aHR0cDovL2Jsb2cuY3Nkbi5uZXQvbWVuZ2RvbmdodWkxMjM0NTY=/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70/gravity/Center](media/450b8c22171317476a1f123b53cc5935.jpg)
-
- 
-
 
  优点：将负载均衡的工作交给了DNS，省却了网站管理维护负载均衡服务器的麻烦，同事许多DNS还支持基于地理位置的域名解析，将域名解析成距离用户地理最近的一个服务器地址，加快访问速度吗，改善性能。
 
@@ -65,10 +52,6 @@
 
 如图：
 
-![https://img-blog.csdn.net/20170102203033156?watermark/2/text/aHR0cDovL2Jsb2cuY3Nkbi5uZXQvbWVuZ2RvbmdodWkxMjM0NTY=/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70/gravity/Center](media/e91249c44349a912287fb02c4ecf9c3c.jpg)
-
- 
-
 
  例如：浏览器访问请求的地址是反向代理服务器的地址114.100.80.10，反向代理服务器收到请求，经过负载均衡算法后得到一个真实物理地址10.0.03，并将请求结果发给真实无服务，真实服务器处理完后通过反向代理服务器返回给请求用户。 
 
@@ -85,9 +68,6 @@
        原理：在网络层通过修改目标地址进行负载均衡。
 
 如图：
-
-![https://img-blog.csdn.net/20170102203046750?watermark/2/text/aHR0cDovL2Jsb2cuY3Nkbi5uZXQvbWVuZ2RvbmdodWkxMjM0NTY=/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70/gravity/Center](media/c4d739d827e34fc40b0d8599e52298d8.jpg)
-
   
 
 
@@ -106,12 +86,7 @@
        原理：在数据链路层修改Mac地址进行负载均衡。
 
  
-
 如图：
-
- 
-
-![https://img-blog.csdn.net/20170102203101060?watermark/2/text/aHR0cDovL2Jsb2cuY3Nkbi5uZXQvbWVuZ2RvbmdodWkxMjM0NTY=/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70/gravity/Center](media/cad7f7e97fbcb3ebb6a2ceb5a51d3ac2.jpg)
 
  
 
@@ -122,7 +97,6 @@
         通过这两点达到不修改数据包的原地址和目标地址就可以进行正常的访问。
 
 
-
         优点：不需要负载均衡服务器进行地址的转换。
 
                  数据响应时不需要经过负载均衡服务器。
@@ -130,6 +104,5 @@
         缺点：负载均衡服务器的网卡带宽要求较高。
 
  
-
        目前连路程负载均衡是特别常见的一种手段，典型的产品有LVS（Linux Virtual
 Server）。
